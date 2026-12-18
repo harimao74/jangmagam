@@ -1,0 +1,2729 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>장마감 · 내 주변 전통시장</title>
+<link rel="icon" type="image/png" href="jangmagam-logo-simple.png" />
+<meta name="description" content="우리 동네 전통시장 오늘의 마감할인 — 30분 예약 · 현장 결제" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="장마감" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:url" content="https://harimao74.github.io/jangmagam/" />
+<meta property="og:title" content="장마감 · 전통시장 마감할인" />
+<meta property="og:description" content="우리 동네 전통시장 오늘의 마감할인 — 30분 예약 · 현장 결제" />
+<meta property="og:image" content="https://harimao74.github.io/jangmagam/jangmagam-logo-simple.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="장마감 · 전통시장 마감할인" />
+<meta name="twitter:description" content="우리 동네 전통시장 오늘의 마감할인 — 30분 예약 · 현장 결제" />
+<meta name="twitter:image" content="https://harimao74.github.io/jangmagam/jangmagam-logo-simple.png" />
+<style>
+  :root {
+    --bg: #FAF6F0;
+    --surface: #FFFFFF;
+    --surface-2: #F2ECE3;
+    --text: #1E1B18;
+    --muted: #70675E;
+    --border: #E5DDD1;
+    --accent: #D9532F;
+    --accent-soft: #FCECE7;
+    --green: #247A4D;
+    --green-soft: #E5F4EC;
+    --gold: #C88A1E;
+    --shadow: 0 2px 10px rgba(30, 27, 24, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151412;
+      --surface: #201E1B;
+      --surface-2: #2A2723;
+      --text: #F4EFEA;
+      --muted: #A99F95;
+      --border: #36322D;
+      --accent: #F06D49;
+      --accent-soft: #3B221B;
+      --green: #45B378;
+      --green-soft: #1B3326;
+      --gold: #E3A73B;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.45;
+  }
+  .app {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 14px 16px calc(24px + env(safe-area-inset-bottom));
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-bottom: 14px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .brand-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--accent);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-family: "Do Hyeon", "Jua", sans-serif;
+    font-size: 20px;
+    flex-shrink: 0;
+    box-shadow: var(--shadow);
+  }
+  .brand h1 {
+    margin: 0;
+    font-family: "Do Hyeon", "Pretendard", sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .brand p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .loc-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 999px;
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    box-shadow: var(--shadow);
+  }
+  .loc-btn.active {
+    border-color: var(--green);
+    background: var(--green-soft);
+    color: var(--green);
+  }
+
+  /* Nearby Market Geo-Alert Card (📍 근처 시장 자동 알림) */
+  .geo-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 11px 14px 12px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .geo-card.on {
+    border-color: var(--green);
+    background: linear-gradient(180deg, var(--green-soft) 0%, var(--surface) 70%);
+  }
+  .geo-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .geo-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+    word-break: keep-all;
+  }
+  .geo-title .geo-range { color: var(--green); white-space: nowrap; }
+  .geo-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-top: 2px;
+    line-height: 1.4;
+    word-break: keep-all;
+  }
+  .geo-switch {
+    flex-shrink: 0;
+    width: 56px;
+    height: 44px;
+    border: none;
+    background: transparent;
+    padding: 7px 2px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .geo-switch-track {
+    position: relative;
+    display: block;
+    width: 52px;
+    height: 30px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    transition: background 0.18s, border-color 0.18s;
+  }
+  .geo-switch-knob {
+    position: absolute;
+    top: 50%;
+    left: 2px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+    transform: translateY(-50%);
+    transition: left 0.18s;
+  }
+  .geo-switch[aria-checked="true"] .geo-switch-track {
+    background: var(--green);
+    border-color: var(--green);
+  }
+  .geo-switch[aria-checked="true"] .geo-switch-knob { left: 25px; }
+  .geo-switch:active .geo-switch-track { transform: scale(0.96); }
+  .geo-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    margin-top: 9px;
+  }
+  @media (max-width: 359px) {
+    .geo-actions { grid-template-columns: 1fr; }
+  }
+  .geo-demo-btn {
+    min-height: 44px;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    line-height: 1.3;
+    word-break: keep-all;
+    box-shadow: 0 2px 8px rgba(217, 83, 47, 0.25);
+  }
+  .geo-demo-btn:active { transform: scale(0.985); }
+  .geo-loc-btn {
+    min-height: 44px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .geo-loc-btn:active { transform: scale(0.985); }
+  .geo-note {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+
+  /* Nearby Market Push Notification Banner */
+  .geo-push {
+    position: fixed;
+    top: calc(8px + env(safe-area-inset-top));
+    left: 10px;
+    right: 10px;
+    z-index: 64;
+    max-width: 460px;
+    margin: 0 auto;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.24), 0 3px 10px rgba(0, 0, 0, 0.12);
+    padding: 12px 14px 13px;
+    transform: translateY(calc(-100% - 24px));
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+  }
+  .geo-push.show {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .geo-push-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .geo-push-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-family: "Do Hyeon", "Jua", sans-serif;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .geo-push-app { color: var(--text); font-weight: 800; font-size: 13px; }
+  .geo-push-time { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .geo-push-tag {
+    display: inline-block;
+    background: var(--green-soft);
+    color: var(--green);
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-size: 11.5px;
+    font-weight: 800;
+    margin: 9px 0 6px;
+    line-height: 1.35;
+  }
+  .geo-push-body {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .geo-push-body .hl { color: var(--accent); font-weight: 800; }
+  .geo-push-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .geo-push-actions button {
+    min-height: 44px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 9px 14px;
+  }
+  .geo-reserve-now {
+    flex: 1;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+  }
+  .geo-reserve-now:active { transform: scale(0.985); }
+  .geo-push-dismiss {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    flex-shrink: 0;
+  }
+
+  /* Feed item highlight when opened from the nearby alert */
+  .card.flash {
+    box-shadow: 0 0 0 3px var(--accent), var(--shadow);
+    transition: box-shadow 0.25s;
+  }
+
+  /* Summary Banner */
+  .impact-bar {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .impact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 11px 14px;
+    box-shadow: var(--shadow);
+  }
+  .impact-card .lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .impact-card .val { font-size: 18px; font-weight: 800; margin-top: 2px; }
+  .impact-card .val.accent { color: var(--accent); }
+  .impact-card .val.green { color: var(--green); }
+
+  /* Chips */
+  .chips-wrap {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+    scrollbar-width: none;
+  }
+  .chips-wrap::-webkit-scrollbar { display: none; }
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .chip.active {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+
+  /* Feed Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 680px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+  }
+  .card-top {
+    display: flex;
+    gap: 12px;
+    padding: 14px;
+  }
+  .thumb {
+    width: 82px;
+    height: 82px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    flex-shrink: 0;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    position: relative;
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .disc-tag {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+  .info { flex: 1; min-width: 0; }
+  .market-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .market-badge {
+    font-weight: 700;
+    color: var(--green);
+    background: var(--green-soft);
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 11px;
+  }
+  .item-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 2px 0 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .meta-line {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px 13px;
+    border-top: 1px dashed var(--border);
+    gap: 10px;
+  }
+  .prices { display: flex; align-items: baseline; gap: 7px; }
+  .orig { font-size: 13px; color: var(--muted); text-decoration: line-through; }
+  .sale { font-size: 18px; font-weight: 800; color: var(--accent); }
+  .reserve-btn {
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .reserve-btn:disabled {
+    background: var(--surface-2);
+    color: var(--muted);
+    cursor: default;
+  }
+
+  /* Reservations Section */
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 18px 0 10px;
+  }
+  .section-head h2 { margin: 0; font-size: 16px; font-weight: 700; }
+  .res-card {
+    background: var(--green-soft);
+    border: 1px solid var(--green);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .res-code {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--green);
+  }
+  .cancel-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .res-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .res-actions .cancel-btn, .goto-merchant-btn {
+    min-height: 44px;
+  }
+  .goto-merchant-btn {
+    border: 1px solid var(--green);
+    background: var(--green);
+    color: #fff;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .done-card {
+    border: 1px solid var(--green);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    background: var(--green-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Merchant Form (Senior-friendly Big UI) */
+  .form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .preset-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .preset-btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 11px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.3;
+  }
+  .preset-btn span { display: block; font-size: 11px; color: var(--accent); margin-top: 2px; }
+  .preset-btn.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .photo-wrap {
+    position: relative;
+    margin-bottom: 14px;
+  }
+  .big-photo-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 16px;
+    border-radius: 14px;
+    border: 2px dashed var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .photo-wrap input[type="file"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .quick-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .q-chip {
+    flex: 1;
+    min-width: 72px;
+    padding: 11px 8px;
+    border-radius: 11px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .q-chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+    padding: 4px 8px;
+  }
+  .step-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: none;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .step-val { font-size: 17px; font-weight: 800; }
+  .form-group { margin-bottom: 14px; }
+  .form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    font-family: inherit;
+  }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .primary-btn {
+    width: 100%;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    padding: 16px;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+  .photo-preview {
+    margin-bottom: 12px;
+    width: 100%;
+    max-height: 160px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: none;
+  }
+
+  /* Merchant Sales Summary */
+  .sales-card {
+    background: var(--surface);
+    border: 1.5px solid var(--green);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .sales-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--green);
+  }
+  .sales-title {
+    margin: 2px 0 12px;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.3;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .sales-title.empty {
+    font-size: 16px;
+    color: var(--muted);
+  }
+  .sales-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .sales-metric {
+    border: 1.5px solid var(--green);
+    background: var(--green-soft);
+    border-radius: 14px;
+    padding: 12px;
+    min-width: 0;
+  }
+  .sales-metric.today {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .sales-metric .m-lbl {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .sales-metric .m-val {
+    font-size: clamp(19px, 5.4vw, 24px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-top: 3px;
+    overflow-wrap: anywhere;
+  }
+  .sales-metric .m-sub {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .sales-fee {
+    background: var(--green-soft);
+    border: 1.5px solid var(--green);
+    color: var(--green);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.35;
+  }
+  .sales-hint {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .scope-pills {
+    display: inline-flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .scope-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .scope-pill.active {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+
+  /* Foundation Dashboard */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (min-width: 680px) {
+    .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px;
+    box-shadow: var(--shadow);
+  }
+  .kpi .k-lbl { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .kpi .k-val { font-size: 21px; font-weight: 800; margin: 4px 0 2px; }
+  .kpi .k-sub { font-size: 11px; color: var(--green); font-weight: 600; }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+    font-size: 13px;
+  }
+  .bar-name { width: 88px; font-weight: 600; flex-shrink: 0; }
+  .bar-track {
+    flex: 1;
+    height: 12px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+  }
+  .bar-num { width: 52px; text-align: right; font-weight: 700; font-size: 12px; }
+
+  .prompt-link {
+    display: block;
+    text-align: center;
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(14px);
+    background: var(--text);
+    color: var(--bg);
+    padding: 10px 16px;
+    border-radius: 16px;
+    max-width: calc(100vw - 32px);
+    text-align: center;
+    line-height: 1.35;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 70;
+    white-space: normal;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  /* On-site payment notice (현장 결제 · 온누리상품권 · 지역화폐) */
+  .pay-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 12px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    line-height: 1.4;
+  }
+  .pay-pill {
+    display: inline-block;
+    background: var(--green-soft);
+    color: var(--green);
+    border-radius: 10px;
+    padding: 3px 9px;
+    font-size: 12px;
+    font-weight: 800;
+    word-break: keep-all;
+  }
+  .pay-sub {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    word-break: keep-all;
+  }
+  .card-pay {
+    margin-top: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--green);
+    line-height: 1.35;
+    word-break: keep-all;
+  }
+  .res-pay {
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.4;
+    word-break: keep-all;
+  }
+  /* Header role switcher pill */
+  .header-actions {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    min-width: 0;
+  }
+  .role-pill {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 10px 14px;
+    min-height: 44px;
+    font-size: 12.5px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: var(--shadow);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .role-pill:active { transform: scale(0.97); }
+
+  /* First-launch role onboarding */
+  .onboarding {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: var(--bg);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: calc(22px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));
+  }
+  body.ob-open { overflow: hidden; }
+  .ob-inner { max-width: 440px; margin: 0 auto; }
+  .ob-head { text-align: center; margin: 10px 0 22px; }
+  .ob-logo {
+    width: 62px;
+    height: 62px;
+    border-radius: 18px;
+    margin: 0 auto 14px;
+    background: var(--accent);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-family: "Do Hyeon", "Jua", sans-serif;
+    font-size: 30px;
+    box-shadow: var(--shadow);
+  }
+  .ob-head h2 {
+    margin: 0 0 8px;
+    font-family: "Do Hyeon", "Jua", sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+  .ob-head p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+  .ob-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 18px 16px;
+    margin-bottom: 12px;
+    min-height: 92px;
+    box-shadow: var(--shadow);
+    color: var(--text);
+    font-family: inherit;
+  }
+  .ob-card:active { transform: scale(0.985); border-color: var(--accent); }
+  .ob-card .ob-ico {
+    font-size: 29px;
+    flex-shrink: 0;
+    width: 54px;
+    height: 54px;
+    border-radius: 15px;
+    background: var(--accent-soft);
+    display: grid;
+    place-items: center;
+  }
+  .ob-card.merchant .ob-ico { background: var(--green-soft); }
+  .ob-card b { display: block; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+  .ob-card small {
+    display: block;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+  .ob-foot {
+    margin: 8px 2px 0;
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+  .ob-form {
+    background: var(--surface);
+    border: 1.5px solid var(--accent);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .ob-form h3 { margin: 0 0 4px; font-size: 18px; font-weight: 800; }
+  .ob-form > p { margin: 0 0 16px; font-size: 12.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+  .ob-form label { display: block; font-size: 13px; font-weight: 800; margin-bottom: 6px; }
+  .ob-form input, .ob-form select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    font-family: inherit;
+    margin-bottom: 14px;
+  }
+  .ob-start {
+    width: 100%;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    padding: 15px;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .ob-start:active { transform: scale(0.99); }
+  .ob-back {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 13px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 2px;
+  }
+
+  /* Role switch bottom sheet */
+  .sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: rgba(20, 17, 14, 0.44);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .sheet {
+    width: 100%;
+    max-width: 460px;
+    max-height: calc(100vh - 20px);
+    overflow-y: auto;
+    background: var(--surface);
+    border-radius: 20px 20px 0 0;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.2);
+  }
+  @media (min-width: 620px) {
+    .sheet-backdrop { align-items: center; }
+    .sheet { border-radius: 20px; padding-bottom: 16px; }
+  }
+  .sheet-handle { width: 40px; height: 4px; border-radius: 999px; background: var(--border); margin: 0 auto 12px; }
+  .sheet h3 { margin: 0 0 3px; font-size: 17px; font-weight: 800; }
+  .sheet .sheet-note { margin: 0 0 14px; font-size: 12px; color: var(--muted); line-height: 1.45; }
+  .sheet-btn {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    text-align: left;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 13px;
+    padding: 14px 15px;
+    min-height: 48px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    margin-bottom: 8px;
+  }
+  .sheet-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .sheet-btn.ghost {
+    background: transparent;
+    border-color: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    justify-content: center;
+    margin-bottom: 0;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="brand-badge">장</div>
+      <div>
+        <h1>장마감</h1>
+        <p id="locSubtitle">내 주변 전통시장 · 수원 파장시장 기준</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="loc-btn" id="locBtn" type="button">📍 내 주변 찾기</button>
+      <button class="role-pill" id="rolePill" type="button">🔄 손님 · 전환</button>
+    </div>
+  </header>
+
+  <!-- TAB 1: RESIDENT -->
+  <section id="tab-resident">
+    <!-- 📍 근처 시장 자동 알림 (지오펜싱) -->
+    <div class="geo-card on" id="geoAlertCard">
+      <div class="geo-head">
+        <div style="min-width:0;">
+          <div class="geo-title">📍 근처 시장 자동 알림 <span class="geo-range">(500m 이내)</span></div>
+          <div class="geo-sub" id="geoAlertSub">켜짐 · 500m 이내 시장에 마감 할인이 열리면 바로 알려드려요</div>
+        </div>
+        <button class="geo-switch" id="geoAlertToggle" type="button" role="switch" aria-checked="true" aria-label="근처 시장 자동 알림 켜기/끄기">
+          <span class="geo-switch-track"><span class="geo-switch-knob"></span></span>
+        </button>
+      </div>
+      <div class="geo-actions">
+        <button class="geo-demo-btn" id="geoDemoBtn" type="button">🚶 시장 앞 지나가기 테스트</button>
+        <button class="geo-loc-btn" id="geoLocateBtn" type="button">📡 내 위치로 확인</button>
+      </div>
+      <div class="geo-note">실제 정식 앱에서는 백그라운드 위치(지오펜싱) · 카카오 알림톡과 연동해 앱이 꺼져 있어도 자동 발송됩니다.</div>
+    </div>
+
+    <div class="impact-bar">
+      <div class="impact-card">
+        <div class="lbl">내가 아낀 장보기 금액</div>
+        <div class="val accent" id="savedMoney">₩0</div>
+      </div>
+      <div class="impact-card">
+        <div class="lbl">줄인 음식 폐기</div>
+        <div class="val green" id="savedKg">0.0 kg</div>
+      </div>
+    </div>
+
+    <div class="chips-wrap" id="marketChips"></div>
+    <div class="chips-wrap" id="catChips"></div>
+
+    <div class="pay-strip" id="payNotice" role="note" aria-label="현장 결제 안내">
+      <span class="pay-pill">💳 현장 결제 · 온누리상품권 · 지역화폐 가능</span>
+      <span class="pay-sub">앱 내 결제·PG 수수료 0원 · 매장 방문 시 현장 결제 (온누리상품권 · 지역화폐 · 카드/현금)</span>
+    </div>
+
+    <div id="myReservationsWrap" class="hidden">
+      <div class="section-head">
+        <h2>🎟️ 내 픽업 예약</h2>
+      </div>
+      <div id="myReservationsList"></div>
+    </div>
+
+    <div class="section-head">
+      <h2>🔥 지금 마감 할인 중</h2>
+      <span id="itemCount" style="font-size:12px;color:var(--muted);font-weight:600;"></span>
+    </div>
+    <div class="grid" id="feedGrid"></div>
+  </section>
+
+  <!-- TAB 2: MERCHANT -->
+  <section id="tab-merchant" class="hidden">
+    <div id="merchantSalesCard" class="form-card sales-card" style="margin-bottom:14px;">
+      <div class="sales-kicker">💰 내 가게 매출 요약</div>
+      <h2 class="sales-title" id="merchantSalesTitle">🏪 내 가게 매출 (상호명을 입력해 주세요)</h2>
+      <div class="sales-metrics">
+        <div class="sales-metric today">
+          <div class="m-lbl">오늘 매출</div>
+          <div class="m-val" id="salesTodaySum">₩0</div>
+          <div class="m-sub" id="salesTodayMeta">0건 판매</div>
+        </div>
+        <div class="sales-metric">
+          <div class="m-lbl">이번 달 누적 매출</div>
+          <div class="m-val" id="salesMonthSum">₩0</div>
+          <div class="m-sub" id="salesMonthMeta">0건 판매</div>
+        </div>
+      </div>
+      <div class="sales-fee">수수료 0원 · 판매금액 100% 사장님 정산</div>
+      <div class="pay-sub" style="margin-top:8px;text-align:center;">💳 결제는 매장에서 직접 (온누리상품권 · 지역화폐 · 카드/현금) · 앱 결제 없음</div>
+      <div class="sales-hint" id="merchantSalesHint"></div>
+    </div>
+
+    <div id="merchantResBox" class="form-card hidden" style="margin-bottom:14px;border-color:var(--accent);">
+      <h2 style="margin:0 0 4px;font-size:18px;">🛎️ 들어온 픽업 예약 (노쇼 관리)</h2>
+      <p style="margin:0 0 10px;font-size:12px;color:var(--muted);">30분 내 미방문 시 [노쇼·복구]를 누르면 재고가 즉시 되살아납니다.</p>
+      <div id="merchantResList"></div>
+    </div>
+
+    <div id="merchantDoneBox" class="form-card hidden" style="margin-bottom:14px;border-color:var(--green);">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <h2 style="margin:0;font-size:18px;">✅ 오늘 픽업 완료</h2>
+        <span id="merchantDoneSummary" style="font-size:12px;font-weight:800;color:var(--green);white-space:nowrap;"></span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0 2px;">
+        <span id="merchantDoneStore" style="font-size:12px;font-weight:700;color:var(--muted);"></span>
+        <div class="scope-pills hidden" id="merchantDoneScope">
+          <button class="scope-pill" type="button" data-done-scope="mine">내 가게만</button>
+          <button class="scope-pill" type="button" data-done-scope="all">전체 보기</button>
+        </div>
+      </div>
+      <p id="merchantDoneHint" style="margin:4px 0 10px;font-size:12px;color:var(--muted);">픽업 완료된 판매는 📊 재단 현황의 픽업 예약 전환·누적 매출·폐기 절감에 바로 반영돼요.</p>
+      <div id="merchantDoneList"></div>
+    </div>
+
+    <div class="form-card">
+      <h2 style="margin:0 0 4px;font-size:20px;">📸 사장님 2터치 마감 등록</h2>
+      <p style="margin:0 0 14px;font-size:13px;color:var(--muted);">글씨 쓸 필요 없이 자주 파는 품목 누르고 올리기만 하세요! (수수료 0원)</p>
+
+      <div class="two-col" style="margin-bottom:14px;">
+        <div class="photo-wrap" style="margin-bottom:0;">
+          <div class="big-photo-btn" style="font-size:14px;padding:14px 8px;">
+            <span>📷</span><span>카메라 바로 찍기</span>
+          </div>
+          <input id="mPhotoCam" type="file" accept="image/*" capture="environment" />
+        </div>
+        <div class="photo-wrap" style="margin-bottom:0;">
+          <div class="big-photo-btn" style="font-size:14px;padding:14px 8px;border-color:var(--green);background:var(--green-soft);color:var(--green);">
+            <span>🖼️</span><span>앨범에서 고르기</span>
+          </div>
+          <input id="mPhoto" type="file" accept="image/*" />
+        </div>
+      </div>
+      <img id="mPhotoPreview" class="photo-preview" alt="미리보기" />
+
+      <div class="form-group">
+        <label>1. 자주 올리는 내 상품 (누르면 자동 입력)</label>
+        <div class="preset-grid" id="presetGrid">
+          <button class="preset-btn" type="button" data-p="0">🥗 모둠 반찬 3종<span>12,000원 → 6,000원</span></button>
+          <button class="preset-btn" type="button" data-p="1">🍡 오늘 빚은 떡 1팩<span>10,000원 → 5,000원</span></button>
+          <button class="preset-btn" type="button" data-p="2">🐟 손질 생선 2마리<span>14,000원 → 7,000원</span></button>
+          <button class="preset-btn" type="button" data-p="3">🍎 과일·채소 바구니<span>9,000원 → 4,500원</span></button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="mTitle">2. 상품 이름 (필요할 때만 수정)</label>
+        <input id="mTitle" type="text" placeholder="위 버튼을 누르거나 직접 입력하세요" />
+      </div>
+
+      <div class="form-group">
+        <label>3. 가격 입력 (할인율은 자동 계산돼요)</label>
+        <div class="two-col" style="margin-bottom:8px;">
+          <div>
+            <span style="font-size:12px;color:var(--muted);">원래 판매 금액 (원)</span>
+            <input id="mOrig" type="number" inputmode="numeric" value="12000" />
+          </div>
+          <div>
+            <span style="font-size:12px;color:var(--accent);font-weight:700;">지금 판매 금액 (원)</span>
+            <input id="mSale" type="number" inputmode="numeric" value="6000" style="font-weight:800;color:var(--accent);" />
+          </div>
+        </div>
+        <div id="autoDiscBadge" style="background:var(--accent-soft);color:var(--accent);padding:10px 12px;border-radius:10px;font-size:14px;font-weight:800;text-align:center;">
+          자동 적용 할인율: 50% (6,000원 할인)
+        </div>
+      </div>
+
+      <div class="form-group" style="background:var(--surface-2);padding:12px;border-radius:12px;">
+        <label style="margin-bottom:8px;">0. 내 시장 · 상호명 (한 번 입력하면 저장돼요)</label>
+        <div class="two-col">
+          <div>
+            <select id="mMarket">
+              <option value="파장시장">파장시장</option>
+              <option value="조원시장">조원시장</option>
+              <option value="정자시장">정자시장</option>
+              <option value="__custom__">+ 직접 입력</option>
+            </select>
+          </div>
+          <div>
+            <input id="mStore" type="text" value="파장 엄마손 점포" placeholder="상호명 (예: 엄마손 반찬)" />
+          </div>
+        </div>
+        <input id="mCustomMarket" type="text" class="hidden" placeholder="시장 이름 직접 입력 (예: 영동시장)" style="margin-top:8px;" />
+      </div>
+
+      <div class="form-group">
+        <label>4. 몇 개 남았나요?</label>
+        <div class="stepper">
+          <button class="step-btn" id="stockMinus" type="button">−</button>
+          <span class="step-val" id="stockDisp">3개</span>
+          <button class="step-btn" id="stockPlus" type="button">+</button>
+        </div>
+        <input id="mStock" type="hidden" value="3" />
+      </div>
+
+      <div class="form-group">
+        <label>5. 몇 시까지 오면 되나요?</label>
+        <div class="quick-row" id="timeQuick">
+          <button class="q-chip" type="button" data-time="오늘 19:30">19:30</button>
+          <button class="q-chip" type="button" data-time="오늘 20:00">20:00</button>
+          <button class="q-chip active" type="button" data-time="오늘 20:30">20:30</button>
+          <button class="q-chip" type="button" data-time="오늘 21:00">21:00</button>
+        </div>
+        <input id="mTime" type="hidden" value="오늘 20:30" />
+      </div>
+
+      <input id="mCat" type="hidden" value="반찬·김치" />
+
+      <button class="primary-btn" id="publishBtn" type="button">✅ 마감 상품 바로 올리기</button>
+    </div>
+  </section>
+
+  <!-- TAB 3: FOUNDATION -->
+  <section id="tab-foundation" class="hidden">
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="k-lbl">참여 전통시장</div>
+        <div class="k-val">3곳</div>
+        <div class="k-sub">파장 · 조원 · 정자</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">참여 점포 수</div>
+        <div class="k-val" id="kpiStores">34곳</div>
+        <div class="k-sub">상인 수수료 0%</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">오늘 등록 상품</div>
+        <div class="k-val" id="kpiProducts">128건</div>
+        <div class="k-sub">실시간 연동 중</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">픽업 예약 전환</div>
+        <div class="k-val" id="kpiOrders">96건</div>
+        <div class="k-sub">방문율 75.0%</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">누적 매출</div>
+        <div class="k-val" id="kpiRevenue">₩720,000</div>
+        <div class="k-sub" id="kpiRevenueSub">상인 수수료 0% · 전액 정산</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">음식 폐기 절감</div>
+        <div class="k-val" id="kpiWaste">144 kg</div>
+        <div class="k-sub">탄소 저감 ESG 실적</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">온누리·지역화폐</div>
+        <div class="k-val">68%</div>
+        <div class="k-sub">현장 결제 연계</div>
+      </div>
+    </div>
+
+    <div class="pay-strip" role="note" aria-label="현장 결제·수수료 안내">
+      <span class="pay-pill">💳 현장 결제 · 온누리상품권 · 지역화폐 가능</span>
+      <span class="pay-sub">앱 내 결제·PG 수수료 0원 · 매장 방문 시 현장 결제 (온누리상품권 · 지역화폐 · 카드/현금)</span>
+    </div>
+
+    <div class="form-card">
+      <h3 style="margin:0 0 6px;font-size:15px;">시장별 마감 할인 활성화 현황</h3>
+      <p style="margin:0 0 12px;font-size:12px;color:var(--muted);">상권활성화재단 성과 보고서용 실시간 지표 (예시 + 테스트 반영)</p>
+      <div id="marketBars"></div>
+    </div>
+
+    <a class="prompt-link" href="prompt:장마감 미니앱을 파장시장 실제 데이터나 추가 기능으로 수정해 주세요.">
+      💬 자비스에게 이 앱 수정·기능 추가 요청하기
+    </a>
+  </section>
+</div>
+
+<!-- 📍 근처 시장 자동 알림 푸시 배너 (카카오톡 알림톡 스타일) -->
+<div class="geo-push" id="geoPush" role="alert" aria-live="assertive" aria-atomic="true">
+  <div class="geo-push-head">
+    <span class="geo-push-icon" aria-hidden="true">장</span>
+    <span class="geo-push-app">🛍️ 장마감</span>
+    <span class="geo-push-time">· 방금 전</span>
+  </div>
+  <span class="geo-push-tag" id="geoPushTag">📍 반경 350m · 수원 파장시장 근처</span>
+  <div class="geo-push-body" id="geoPushBody"></div>
+  <div class="geo-push-actions">
+    <button class="geo-reserve-now" id="geoPushReserveBtn" type="button">바로 예약하기 →</button>
+    <button class="geo-push-dismiss" id="geoPushDismissBtn" type="button">닫기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- 첫 실행 역할 선택 (app:role 이 없을 때만 표시) -->
+<div class="onboarding hidden" id="onboarding" role="dialog" aria-modal="true" aria-label="시작 화면 선택">
+  <div class="ob-inner">
+    <div class="ob-head">
+      <div class="ob-logo">장</div>
+      <h2>어떤 화면으로 시작할까요?</h2>
+      <p>손님은 내 주변 마감 할인을 바로 예약하고,<br>사장님은 오늘 남은 재고를 2터치로 올려요.</p>
+    </div>
+
+    <div id="obChoice">
+      <button class="ob-card customer" type="button" data-ob="customer">
+        <span class="ob-ico">🛒</span>
+        <span>
+          <b>동네 손님으로 시작</b>
+          <small>가입 없이 내 주변 마감 할인 바로 예약</small>
+        </span>
+      </button>
+      <button class="ob-card merchant" type="button" data-ob="merchant">
+        <span class="ob-ico">🏪</span>
+        <span>
+          <b>시장 사장님으로 시작</b>
+          <small>내 가게 2터치 등록 · 오늘/월 매출 확인</small>
+        </span>
+      </button>
+      <p class="ob-foot">시연용 앱이에요 · 상단 <b>🔄 역할 전환</b>으로 언제든 손님·사장님·재단 화면을 바꿀 수 있어요.</p>
+    </div>
+
+    <div class="ob-form hidden" id="obStoreForm">
+      <h3>내 가게 1단계 등록</h3>
+      <p>시장과 상호명만 넣으면 사장님 화면이 바로 열려요. (상인 수수료 0원)</p>
+      <label for="obMarket">내 시장</label>
+      <select id="obMarket">
+        <option value="파장시장">파장시장</option>
+        <option value="조원시장">조원시장</option>
+        <option value="정자시장">정자시장</option>
+        <option value="__custom__">+ 직접 입력</option>
+      </select>
+      <input id="obCustomMarket" type="text" class="hidden" placeholder="시장 이름 직접 입력 (예: 영동시장)" autocomplete="off" />
+      <label for="obStore">가게 상호명 <span style="color:var(--accent);">(필수)</span></label>
+      <input id="obStore" type="text" placeholder="예: 엄마손 반찬" autocomplete="off" />
+      <button class="ob-start" id="obStartMerchant" type="button">✅ 등록하고 사장님 화면 시작</button>
+      <button class="ob-back" id="obBack" type="button">← 다시 고르기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 상단 🔄 역할 전환 시트 -->
+<div class="sheet-backdrop hidden" id="roleSheet">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="역할 전환">
+    <div class="sheet-handle"></div>
+    <h3>화면 전환</h3>
+    <p class="sheet-note">시연용이에요 · 지금은 <b id="roleSheetNow">손님</b> 화면이에요.</p>
+    <button class="sheet-btn" type="button" data-role="customer">🛒 손님 화면</button>
+    <button class="sheet-btn" type="button" data-role="merchant">🏪 사장님 화면</button>
+    <button class="sheet-btn" type="button" data-role="foundation">📊 재단 현황 (시연용)</button>
+    <button class="sheet-btn" type="button" data-role="reset">✨ 첫 시작 화면 다시 보기</button>
+    <button class="sheet-btn ghost" type="button" id="roleSheetClose">닫기</button>
+  </div>
+</div>
+
+
+<script>
+(() => {
+  const SEED_ITEMS = [
+    {
+      id: "seed-1",
+      market: "파장시장",
+      distM: 180,
+      cat: "반찬·김치",
+      store: "파장 할머니 반찬",
+      title: "오늘 무친 알타리김치 + 나물 3종 세트",
+      orig: 14000,
+      sale: 7500,
+      stock: 4,
+      pickup: "오늘 20:30",
+      kg: 1.2
+    },
+    {
+      id: "seed-2",
+      market: "파장시장",
+      distM: 220,
+      cat: "떡·빵",
+      store: "북수원 시루떡방",
+      title: "당일 생산 호박인절미 · 쑥개떡 모둠",
+      orig: 10000,
+      sale: 5000,
+      stock: 5,
+      pickup: "오늘 20:00",
+      kg: 0.9
+    },
+    {
+      id: "seed-3",
+      market: "파장시장",
+      distM: 260,
+      cat: "정육·수산",
+      store: "싱싱 수산",
+      title: "손질 생물 고등어 2마리 마감 특가",
+      orig: 11000,
+      sale: 6000,
+      stock: 3,
+      pickup: "오늘 20:15",
+      kg: 1.1
+    },
+    {
+      id: "seed-4",
+      market: "조원시장",
+      distM: 1100,
+      cat: "과일·채소",
+      store: "장안 청과",
+      title: "완숙 꿀토마토 1바구니 (소진 임박)",
+      orig: 9000,
+      sale: 4500,
+      stock: 6,
+      pickup: "오늘 21:00",
+      kg: 1.5
+    },
+    {
+      id: "seed-5",
+      market: "정자시장",
+      distM: 1400,
+      cat: "반찬·김치",
+      store: "정자 명품 족발",
+      title: "앞다리 미니팩 + 새우젓 마감 세트",
+      orig: 16000,
+      sale: 9900,
+      stock: 2,
+      pickup: "오늘 20:45",
+      kg: 0.8
+    },
+    {
+      id: "seed-6",
+      market: "파장시장",
+      distM: 195,
+      cat: "과일·채소",
+      store: "파장 야채상회",
+      title: "국거리 애호박 2개 + 대파 한 단",
+      orig: 6000,
+      sale: 3000,
+      stock: 5,
+      pickup: "오늘 20:30",
+      kg: 1.0
+    }
+  ];
+
+  const CAT_COLORS = {
+    "반찬·김치": "#FCE8DF",
+    "떡·빵": "#FAF0D7",
+    "정육·수산": "#E0EFF7",
+    "과일·채소": "#E3F2E8"
+  };
+  const CAT_EMOJI = {
+    "반찬·김치": "🥗",
+    "떡·빵": "🍡",
+    "정육·수산": "🐟",
+    "과일·채소": "🍅"
+  };
+
+  let state = {
+    marketFilter: "전체",
+    catFilter: "전체",
+    customItems: [],
+    reservations: {},
+    stockOverrides: {},
+    noshowCount: 0,
+    completedPickups: []
+  };
+
+  // Merchant store-level view: "내 가게만" is the default when 상호명 is set
+  let merchantDoneScope = "mine";
+
+  function loadPersisted() {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      try {
+        if (k.startsWith("custom:")) {
+          state.customItems.push(JSON.parse(localStorage.getItem(k)));
+        } else if (k.startsWith("res:")) {
+          state.reservations[k.slice(4)] = JSON.parse(localStorage.getItem(k));
+        } else if (k.startsWith("stock:")) {
+          state.stockOverrides[k.slice(6)] = Number(localStorage.getItem(k));
+        } else if (k === "noshow:count") {
+          state.noshowCount = Number(localStorage.getItem(k)) || 0;
+        } else if (k.startsWith("completedPickups:")) {
+          const rec = JSON.parse(localStorage.getItem(k));
+          if (rec && rec.completedAt) state.completedPickups.push(rec);
+        }
+      } catch (e) {}
+    }
+    state.customItems.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    state.completedPickups.sort((a, b) => (b.completedAt || 0) - (a.completedAt || 0));
+  }
+
+  function getAllItems() {
+    return [...state.customItems, ...SEED_ITEMS].map(it => {
+      const stock = state.stockOverrides[it.id] !== undefined ? state.stockOverrides[it.id] : it.stock;
+      return { ...it, stock };
+    });
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+
+  function won(n) {
+    return "₩" + Number(n).toLocaleString("ko-KR");
+  }
+
+  function escHtml(s) {
+    return String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  }
+
+  // ── 📍 근처 시장 자동 알림 (지오펜싱 · 반경 500m) ─────────────────────────────
+  const GEO_ALERT_KEY = "cust:geoAlert";
+  const GEO_RADIUS_M = 500;
+  // 소상공인시장진흥공단 전통시장 표준데이터 기준 시장 좌표 (수원 장안구)
+  const MARKET_COORDS = {
+    "파장시장": { lat: 37.307050, lng: 126.992150, label: "수원 파장시장" },
+    "조원시장": { lat: 37.300784, lng: 127.015338, label: "수원 조원시장" },
+    "정자시장": { lat: 37.290708, lng: 127.000864, label: "수원 정자시장" }
+  };
+  let geoAlertOn = true;
+  let lastGeoPushItemId = "";
+
+  function loadGeoAlertPref() {
+    const v = localStorage.getItem(GEO_ALERT_KEY);
+    geoAlertOn = v === null ? true : (v === "true" || v === "1");
+  }
+
+  function saveGeoAlertPref() {
+    localStorage.setItem(GEO_ALERT_KEY, geoAlertOn ? "true" : "false");
+  }
+
+  function syncGeoAlertUI() {
+    const card = document.getElementById("geoAlertCard");
+    const sw = document.getElementById("geoAlertToggle");
+    const sub = document.getElementById("geoAlertSub");
+    if (!card || !sw) return;
+    card.classList.toggle("on", geoAlertOn);
+    sw.setAttribute("aria-checked", geoAlertOn ? "true" : "false");
+    if (sub) {
+      sub.textContent = geoAlertOn
+        ? "켜짐 · 500m 이내 시장에 마감 할인이 열리면 바로 알려드려요"
+        : "꺼짐 · 스위치를 켜면 근처 시장 마감 할인을 알려드려요";
+    }
+  }
+
+  function marketLabel(market) {
+    return MARKET_COORDS[market] ? MARKET_COORDS[market].label : market;
+  }
+
+  function haversineM(lat1, lng1, lat2, lng2) {
+    const toRad = d => d * Math.PI / 180;
+    const dLat = toRad(lat2 - lat1);
+    const dLng = toRad(lng2 - lng1);
+    const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * 6371000 * Math.asin(Math.sqrt(a));
+  }
+
+  function detectNearbyMarket(lat, lng) {
+    let nearest = null;
+    Object.keys(MARKET_COORDS).forEach(m => {
+      const c = MARKET_COORDS[m];
+      const d = haversineM(lat, lng, c.lat, c.lng);
+      if (!nearest || d < nearest.distM) nearest = { market: m, distM: d };
+    });
+    return nearest;
+  }
+
+  function pickNearestAlertItem(marketName) {
+    let pool = getAllItems().filter(it => it.stock > 0 && !state.reservations[it.id] && it.sale < it.orig);
+    if (!pool.length) return null;
+    if (marketName) {
+      const inMarket = pool.filter(it => it.market === marketName);
+      if (inMarket.length) pool = inMarket;
+    }
+    pool.sort((a, b) => a.distM - b.distM);
+    return pool[0];
+  }
+
+  function showGeoPush(item, distM) {
+    const push = document.getElementById("geoPush");
+    const tag = document.getElementById("geoPushTag");
+    const body = document.getElementById("geoPushBody");
+    if (!push || !tag || !body || !item) return false;
+    const disc = Math.max(1, Math.round((1 - item.sale / item.orig) * 100));
+    const label = marketLabel(item.market);
+    const distTxt = distM < 1000 ? `${Math.round(distM)}m` : `${(distM / 1000).toFixed(1)}km`;
+    lastGeoPushItemId = item.id;
+    tag.textContent = `📍 반경 ${distTxt} · ${label} 근처`;
+    body.innerHTML = `지금 지나가시는 ${escHtml(label)} <b>‘${escHtml(item.store)}’</b> ${escHtml(item.title)} <span class="hl">${disc}% 할인 중!</span> (${won(item.orig)} → ${won(item.sale)}) · 남은 ${item.stock}개`;
+    push.classList.add("show");
+    if (navigator.vibrate) {
+      try { navigator.vibrate(60); } catch (e) {}
+    }
+    return true;
+  }
+
+  function hideGeoPush() {
+    const push = document.getElementById("geoPush");
+    if (push) push.classList.remove("show");
+  }
+
+  function handleGeoPosition(pos) {
+    const lat = pos.coords.latitude;
+    const lng = pos.coords.longitude;
+    geoApplied = true;
+    const locBtn = document.getElementById("locBtn");
+    if (locBtn) {
+      locBtn.classList.add("active");
+      locBtn.textContent = "📍 내 주변 적용됨";
+    }
+    document.getElementById("locSubtitle").textContent = "내 위치 기준 가장 가까운 전통시장 순";
+    renderFeed();
+    const near = detectNearbyMarket(lat, lng);
+    if (!near) {
+      showToast("가장 가까운 시장 순으로 정렬했어요!");
+      return;
+    }
+    const label = marketLabel(near.market);
+    const distTxt = near.distM < 1000 ? `${Math.round(near.distM)}m` : `${(near.distM / 1000).toFixed(1)}km`;
+    if (near.distM <= GEO_RADIUS_M) {
+      const item = pickNearestAlertItem(near.market);
+      if (!item) {
+        showToast(`${label} 근처(${Math.round(near.distM)}m)지만 지금 알릴 마감 상품이 없어요.`);
+      } else if (!geoAlertOn) {
+        showToast(`📍 ${label} 근처(${Math.round(near.distM)}m)예요. 자동 알림을 켜면 바로 알려드려요.`);
+      } else {
+        showGeoPush(item, near.distM);
+        showToast(`📍 ${label} 근처(${Math.round(near.distM)}m) · 지나가시는 마감 할인을 알려드렸어요!`);
+      }
+    } else {
+      showToast(`가장 가까운 시장은 ${label} (${distTxt}) · 500m 이내일 때 자동 알림이 울려요. 🚶 테스트 버튼으로 미리 볼 수 있어요.`);
+    }
+  }
+
+  function tryGeoAlertLocate() {
+    if (!navigator.geolocation) {
+      showToast("위치 권한을 쓸 수 없어요. 🚶 시장 앞 지나가기 테스트로 알림을 미리 볼 수 있어요.");
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      pos => handleGeoPosition(pos),
+      () => showToast("위치 권한을 쓸 수 없어요. 🚶 시장 앞 지나가기 테스트로 알림을 미리 볼 수 있어요."),
+      { timeout: 6000 }
+    );
+  }
+
+  function getMyStore() {
+    const el = document.getElementById("mStore");
+    return el ? el.value.trim() : "";
+  }
+
+  function renderMerchantSales() {
+    const titleEl = document.getElementById("merchantSalesTitle");
+    if (!titleEl) return;
+    const todaySumEl = document.getElementById("salesTodaySum");
+    const todayMetaEl = document.getElementById("salesTodayMeta");
+    const monthSumEl = document.getElementById("salesMonthSum");
+    const monthMetaEl = document.getElementById("salesMonthMeta");
+    const hintEl = document.getElementById("merchantSalesHint");
+
+    const myStore = getMyStore();
+    const hasStore = myStore !== "";
+    const now = new Date();
+    const todayKey = now.toDateString();
+    const scoped = hasStore
+      ? state.completedPickups.filter(c => (c.store || "").trim() === myStore)
+      : state.completedPickups;
+    const today = scoped.filter(c => new Date(c.completedAt).toDateString() === todayKey);
+    const month = scoped.filter(c => {
+      const d = new Date(c.completedAt);
+      return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+    });
+    const todaySum = today.reduce((s, c) => s + (Number(c.sale) || 0), 0);
+    const monthSum = month.reduce((s, c) => s + (Number(c.sale) || 0), 0);
+
+    titleEl.textContent = hasStore ? `🏪 ${myStore} 매출` : "🏪 내 가게 매출 (상호명을 입력해 주세요)";
+    titleEl.classList.toggle("empty", !hasStore);
+    todaySumEl.textContent = won(todaySum);
+    todayMetaEl.textContent = `${today.length}건 판매`;
+    monthSumEl.textContent = won(monthSum);
+    monthMetaEl.textContent = `${month.length}건 판매`;
+    if (hasStore) {
+      hintEl.textContent = "";
+      hintEl.classList.add("hidden");
+    } else {
+      hintEl.textContent = "0. 내 시장 · 상호명에 상호명을 입력하면 내 가게 판매만 집계돼요. 지금은 전체 테스트 픽업 합계를 보여드려요.";
+      hintEl.classList.remove("hidden");
+    }
+  }
+
+  function svgThumb(item) {
+    if (item.photo) {
+      return `<img src="${item.photo}" alt="${item.title}">`;
+    }
+    const bg = CAT_COLORS[item.cat] || "#F2ECE3";
+    const em = CAT_EMOJI[item.cat] || "🛒";
+    return `<svg viewBox="0 0 80 80" width="82" height="82" aria-hidden="true">
+      <rect width="80" height="80" fill="${bg}"/>
+      <circle cx="40" cy="40" r="24" fill="rgba(255,255,255,0.65)"/>
+      <text x="40" y="48" text-anchor="middle" font-size="28">${em}</text>
+    </svg>`;
+  }
+
+  function renderChips() {
+    const baseMarkets = ["파장시장", "조원시장", "정자시장"];
+    state.customItems.forEach(it => {
+      if (it.market && !baseMarkets.includes(it.market)) baseMarkets.push(it.market);
+    });
+    const markets = ["전체", ...baseMarkets];
+    const cats = ["전체", "반찬·김치", "떡·빵", "정육·수산", "과일·채소"];
+
+    document.getElementById("marketChips").innerHTML = markets.map(m =>
+      `<button class="chip ${state.marketFilter === m ? "active" : ""}" data-m="${m}" type="button">${m === "전체" ? "전체 시장" : m}</button>`
+    ).join("");
+
+    document.getElementById("catChips").innerHTML = cats.map(c =>
+      `<button class="chip ${state.catFilter === c ? "active" : ""}" data-c="${c}" type="button">${c === "전체" ? "전체 품목" : c}</button>`
+    ).join("");
+  }
+
+  function renderFeed() {
+    const items = getAllItems().filter(it => {
+      if (state.marketFilter !== "전체" && it.market !== state.marketFilter) return false;
+      if (state.catFilter !== "전체" && it.cat !== state.catFilter) return false;
+      return true;
+    }).sort((a, b) => a.distM - b.distM);
+
+    document.getElementById("itemCount").textContent = `${items.length}개 상품`;
+    document.getElementById("feedGrid").innerHTML = items.map(it => {
+      const disc = Math.max(1, Math.round((1 - it.sale / it.orig) * 100));
+      const reserved = !!state.reservations[it.id];
+      const soldOut = it.stock <= 0;
+      const distTxt = it.distM < 1000 ? `${it.distM}m` : `${(it.distM / 1000).toFixed(1)}km`;
+      return `
+        <article class="card" data-item-id="${it.id}">
+          <div class="card-top">
+            <div class="thumb">
+              ${svgThumb(it)}
+              <span class="disc-tag">${disc}%</span>
+            </div>
+            <div class="info">
+              <div class="market-row">
+                <span class="market-badge">${it.market} · ${distTxt}</span>
+                <span>${it.store}</span>
+              </div>
+              <div class="item-title">${it.title}</div>
+              <div class="meta-line">
+                <span>⏰ ${it.pickup}</span>
+                <span>📦 남은 ${it.stock}개</span>
+              </div>
+              <div class="card-pay">💳 현장 결제 · 온누리상품권 · 지역화폐 가능</div>
+            </div>
+          </div>
+          <div class="price-row">
+            <div class="prices">
+              <span class="orig">${won(it.orig)}</span>
+              <span class="sale">${won(it.sale)}</span>
+            </div>
+            <button class="reserve-btn" data-id="${it.id}" type="button" ${reserved || soldOut ? "disabled" : ""}>
+              ${reserved ? "예약됨" : soldOut ? "품절" : "픽업 예약"}
+            </button>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  function formatRemain(expiresAt) {
+    const sec = Math.max(0, Math.floor((expiresAt - Date.now()) / 1000));
+    const m = String(Math.floor(sec / 60)).padStart(2, "0");
+    const s = String(sec % 60).padStart(2, "0");
+    return `${m}:${s}`;
+  }
+
+  function renderReservationsAndImpact() {
+    // Expire overdue reservations automatically
+    let expiredAny = false;
+    Object.values(state.reservations).forEach(r => {
+      if (r.expiresAt && Date.now() >= r.expiresAt) {
+        const it = getAllItems().find(i => i.id === r.id);
+        if (it) {
+          const restored = it.stock + 1;
+          state.stockOverrides[r.id] = restored;
+          localStorage.setItem("stock:" + r.id, String(restored));
+        }
+        delete state.reservations[r.id];
+        localStorage.removeItem("res:" + r.id);
+        expiredAny = true;
+      }
+    });
+
+    const resList = Object.values(state.reservations);
+    const wrap = document.getElementById("myReservationsWrap");
+    const listEl = document.getElementById("myReservationsList");
+
+    let penaltyBanner = "";
+    if (state.noshowCount >= 2) {
+      penaltyBanner = `<div style="background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:13px;font-weight:700;color:var(--accent);display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <span>🚫 노쇼 ${state.noshowCount}회 누적으로 7일간 예약이 제한됐어요.</span>
+        <button class="cancel-btn" id="resetNoshowBtn" type="button">테스트 해제</button>
+      </div>`;
+    } else if (state.noshowCount === 1) {
+      penaltyBanner = `<div style="background:#FFF6E0;border:1px solid var(--gold);border-radius:12px;padding:9px 12px;margin-bottom:10px;font-size:12px;font-weight:700;color:#9A6500;">
+        ⚠️ 노쇼 경고 1회 · 한 번 더 미방문 시 7일간 예약이 제한됩니다.
+      </div>`;
+    }
+
+    if (resList.length === 0 && !penaltyBanner) {
+      wrap.classList.add("hidden");
+      listEl.innerHTML = "";
+    } else {
+      wrap.classList.remove("hidden");
+      listEl.innerHTML = penaltyBanner + resList.map(r => `
+        <div class="res-card">
+          <div style="min-width:0;">
+            <div class="res-code">예약번호 #${r.code} · ⏳ ${formatRemain(r.expiresAt || (Date.now() + 1800000))} 남음</div>
+            <div style="font-size:14px;font-weight:700;margin-top:2px;">${r.title}</div>
+            <div style="font-size:12px;color:var(--muted);">${r.market} ${r.store} · 30분 내 방문 · 결제 금액 ${won(r.sale)}</div>
+            <div class="res-pay">💳 매장 방문 시 현장 결제 (온누리상품권 · 지역화폐 · 카드/현금)</div>
+          </div>
+          <div class="res-actions">
+            <button class="goto-merchant-btn" data-goto-merchant="${r.id}" type="button">🏪 상인 확인 화면 →</button>
+            <button class="cancel-btn" data-cancel="${r.id}" type="button">예약 취소</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Merchant reservation management box
+    const mBox = document.getElementById("merchantResBox");
+    const mList = document.getElementById("merchantResList");
+    if (resList.length === 0) {
+      mBox.classList.add("hidden");
+      mList.innerHTML = "";
+    } else {
+      mBox.classList.remove("hidden");
+      mList.innerHTML = resList.map(r => `
+        <div style="border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:var(--bg);">
+          <div style="font-size:13px;font-weight:800;">#${r.code} · ${r.title}</div>
+          <div style="font-size:12px;color:var(--muted);margin:2px 0 8px;">${r.market}${r.store ? " · " + r.store : ""} · ⏳ 남은 시간 ${formatRemain(r.expiresAt || (Date.now() + 1800000))}</div>
+          <div class="two-col">
+            <button class="cancel-btn" data-pickup-done="${r.id}" type="button" style="background:var(--green);color:#fff;border-color:var(--green);padding:9px;">✅ 픽업 완료</button>
+            <button class="cancel-btn" data-noshow="${r.id}" type="button" style="background:var(--accent-soft);color:var(--accent);border-color:var(--accent);padding:9px;font-weight:700;">🚫 노쇼 · 재고 복구</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Merchant: today's completed pickups summary & list (store-level filter: 내 가게만 / 전체 보기)
+    const doneBoxEl = document.getElementById("merchantDoneBox");
+    const doneListEl = document.getElementById("merchantDoneList");
+    const doneSummaryEl = document.getElementById("merchantDoneSummary");
+    const doneScopeEl = document.getElementById("merchantDoneScope");
+    const doneStoreEl = document.getElementById("merchantDoneStore");
+    const doneHintEl = document.getElementById("merchantDoneHint");
+    const todayKey = new Date().toDateString();
+    const myStore = getMyStore();
+    const hasStore = myStore !== "";
+    const doneScope = hasStore ? merchantDoneScope : "all";
+    const doneTodayAll = state.completedPickups.filter(c => new Date(c.completedAt).toDateString() === todayKey);
+    const doneToday = doneScope === "mine"
+      ? doneTodayAll.filter(c => (c.store || "").trim() === myStore)
+      : doneTodayAll;
+    if (doneTodayAll.length === 0) {
+      doneBoxEl.classList.add("hidden");
+      doneListEl.innerHTML = "";
+      doneSummaryEl.textContent = "";
+    } else {
+      doneBoxEl.classList.remove("hidden");
+      doneScopeEl.classList.toggle("hidden", !hasStore);
+      doneScopeEl.querySelectorAll("[data-done-scope]").forEach(b => {
+        b.classList.toggle("active", b.dataset.doneScope === doneScope);
+      });
+      doneStoreEl.textContent = hasStore
+        ? (doneScope === "mine" ? `🏪 ${myStore} 내역만` : "🏪 전체 테스트 픽업")
+        : "🏪 상호명 미입력 · 전체 테스트 픽업";
+      doneHintEl.textContent = (hasStore && doneScope === "mine")
+        ? "내 가게(상호명)에서 오늘 픽업 완료된 판매만 보여드려요. 파장시장 전체 물량은 📊 재단 현황에서 확인할 수 있어요."
+        : hasStore
+        ? "전체 가게의 테스트 픽업 완료를 보여드려요. 파장시장 전체 물량은 📊 재단 현황에서 확인할 수 있어요."
+        : "0. 내 시장 · 상호명에 상호명을 입력하면 내 가게 판매만 모아서 보여드려요. 지금은 전체 테스트 픽업을 보여드려요.";
+      const todayRevenue = doneToday.reduce((s, c) => s + (Number(c.sale) || 0), 0);
+      doneSummaryEl.textContent = `오늘 ${doneToday.length}건 · ${won(todayRevenue)}`;
+      if (doneToday.length === 0) {
+        doneListEl.innerHTML = `
+          <div style="border:1px dashed var(--border);border-radius:12px;padding:12px;font-size:13px;color:var(--muted);text-align:center;line-height:1.5;">
+            🏪 ${escHtml(myStore)}의 오늘 픽업 완료 내역이 아직 없어요.<br>
+            <button class="scope-pill" type="button" data-done-scope="all" style="margin-top:8px;">전체 테스트 픽업 보기</button>
+          </div>`;
+      } else {
+        doneListEl.innerHTML = doneToday.map(c => {
+          const t = new Date(c.completedAt);
+          const hh = String(t.getHours()).padStart(2, "0");
+          const mm = String(t.getMinutes()).padStart(2, "0");
+          return `
+          <div class="done-card">
+            <div style="min-width:0;">
+              <div style="font-size:13px;font-weight:800;">#${c.code} · ${c.title}</div>
+              <div style="font-size:12px;color:var(--muted);">${c.market ? c.market + " · " : ""}${c.store} · ${won(c.sale)} <span style="text-decoration:line-through;">${won(c.orig)}</span> · ${hh}:${mm} 완료</div>
+            </div>
+            <div style="font-size:15px;font-weight:800;color:var(--green);white-space:nowrap;">+₩${Number(c.sale).toLocaleString("ko-KR")}</div>
+          </div>
+        `;
+        }).join("");
+      }
+    }
+
+    if (expiredAny) {
+      renderFeed();
+      showToast("30분 미방문 예약이 자동 해제되어 재고가 복구됐어요.");
+    }
+
+    // Completed pickups confirmed by the merchant (real records saved in localStorage)
+    const completed = state.completedPickups;
+    const doneCount = completed.length;
+    const doneRevenue = completed.reduce((s, c) => s + (Number(c.sale) || 0), 0);
+    const doneKg = completed.reduce((s, c) => s + (Number(c.kg) || 1.0), 0);
+    const doneSaved = completed.reduce((s, c) => s + ((Number(c.orig) || 0) - (Number(c.sale) || 0)), 0);
+
+    const totalSaved = resList.reduce((s, r) => s + (r.orig - r.sale), 0) + doneSaved;
+    const totalKg = resList.reduce((s, r) => s + (r.kg || 1.0), 0) + doneKg;
+    document.getElementById("savedMoney").textContent = won(totalSaved);
+    document.getElementById("savedKg").textContent = `${totalKg.toFixed(1)} kg`;
+
+    // Update foundation KPIs live (baseline + custom items + real completed pickups)
+    const extraItems = state.customItems.length;
+    document.getElementById("kpiProducts").textContent = `${128 + extraItems}건`;
+    document.getElementById("kpiOrders").textContent = `${96 + doneCount}건`;
+    document.getElementById("kpiRevenue").textContent = won(720000 + doneRevenue);
+    document.getElementById("kpiRevenueSub").textContent = doneCount > 0
+      ? `테스트 픽업 +${won(doneRevenue)} 반영`
+      : "상인 수수료 0% · 전액 정산";
+    document.getElementById("kpiWaste").textContent = `${(144 + doneKg).toFixed(1)} kg`;
+
+    const doneByMarket = m => completed.filter(c => c.market === m).length;
+    const pajangCount = 62 + state.customItems.filter(i => i.market === "파장시장").length + doneByMarket("파장시장");
+    const jowonCount = 38 + state.customItems.filter(i => i.market === "조원시장").length + doneByMarket("조원시장");
+    const jeongjaCount = 28 + state.customItems.filter(i => i.market === "정자시장").length + doneByMarket("정자시장");
+    const maxC = Math.max(pajangCount, jowonCount, jeongjaCount, 1);
+    document.getElementById("marketBars").innerHTML = [
+      ["파장시장", pajangCount],
+      ["조원시장", jowonCount],
+      ["정자시장", jeongjaCount]
+    ].map(([name, cnt]) => `
+      <div class="bar-row">
+        <span class="bar-name">${name}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.round(cnt / maxC * 100)}%"></div></div>
+        <span class="bar-num">${cnt}건</span>
+      </div>
+    `).join("");
+
+    renderMerchantSales();
+  }
+
+  function renderAll() {
+    renderChips();
+    renderFeed();
+    renderReservationsAndImpact();
+  }
+
+  // Events
+  document.getElementById("marketChips").addEventListener("click", e => {
+    const btn = e.target.closest("[data-m]");
+    if (!btn) return;
+    state.marketFilter = btn.dataset.m;
+    renderAll();
+  });
+
+  document.getElementById("catChips").addEventListener("click", e => {
+    const btn = e.target.closest("[data-c]");
+    if (!btn) return;
+    state.catFilter = btn.dataset.c;
+    renderAll();
+  });
+
+  function reserveItem(id) {
+    if (state.noshowCount >= 2) return { ok: false, reason: "noshow" };
+    const item = getAllItems().find(i => i.id === id);
+    if (!item || item.stock <= 0 || state.reservations[id]) return { ok: false, reason: "unavailable" };
+
+    const newStock = item.stock - 1;
+    state.stockOverrides[id] = newStock;
+    localStorage.setItem("stock:" + id, String(newStock));
+
+    const res = {
+      id,
+      code: "P-" + String(Math.floor(100 + Math.random() * 899)),
+      market: item.market,
+      store: item.store,
+      title: item.title,
+      orig: item.orig,
+      sale: item.sale,
+      pickup: item.pickup,
+      kg: item.kg || 1.0,
+      expiresAt: Date.now() + 30 * 60 * 1000
+    };
+    state.reservations[id] = res;
+    localStorage.setItem("res:" + id, JSON.stringify(res));
+    renderAll();
+    return { ok: true, res, item };
+  }
+
+  document.getElementById("feedGrid").addEventListener("click", e => {
+    const btn = e.target.closest(".reserve-btn");
+    if (!btn) return;
+    if (state.noshowCount >= 2) {
+      showToast("노쇼 2회 누적으로 예약이 제한된 상태예요.");
+      return;
+    }
+    const out = reserveItem(btn.dataset.id);
+    if (!out.ok) return;
+    showToast(`픽업 예약 완료! 30분 내 방문해 주세요 · 💳 현장 결제 (#${out.res.code})`);
+  });
+
+  function goToMerchantPickupCheck() {
+    switchTab("merchant");
+    const box = document.getElementById("merchantResBox");
+    if (!box || box.classList.contains("hidden")) return;
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    requestAnimationFrame(() => {
+      box.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      box.style.transition = "box-shadow 0.3s";
+      box.style.boxShadow = "0 0 0 3px var(--accent)";
+      setTimeout(() => { box.style.boxShadow = ""; }, 1400);
+    });
+  }
+
+  document.getElementById("myReservationsList").addEventListener("click", e => {
+    if (e.target.id === "resetNoshowBtn") {
+      state.noshowCount = 0;
+      localStorage.setItem("noshow:count", "0");
+      renderAll();
+      showToast("노쇼 제한이 초기화됐어요.");
+      return;
+    }
+    const goBtn = e.target.closest("[data-goto-merchant]");
+    if (goBtn) {
+      goToMerchantPickupCheck();
+      return;
+    }
+    const btn = e.target.closest("[data-cancel]");
+    if (!btn) return;
+    const id = btn.dataset.cancel;
+    const item = getAllItems().find(i => i.id === id);
+    if (item) {
+      const restored = item.stock + 1;
+      state.stockOverrides[id] = restored;
+      localStorage.setItem("stock:" + id, String(restored));
+    }
+    delete state.reservations[id];
+    localStorage.removeItem("res:" + id);
+    renderAll();
+    showToast("예약을 취소했어요.");
+  });
+
+  document.getElementById("merchantResList").addEventListener("click", e => {
+    const doneBtn = e.target.closest("[data-pickup-done]");
+    if (doneBtn) {
+      const id = doneBtn.dataset.pickupDone;
+      const res = state.reservations[id];
+      if (res) {
+        const record = {
+          id: "cp-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+          code: res.code,
+          title: res.title,
+          market: res.market,
+          store: res.store,
+          orig: res.orig,
+          sale: res.sale,
+          kg: res.kg || 1.0,
+          completedAt: Date.now()
+        };
+        state.completedPickups.unshift(record);
+        localStorage.setItem("completedPickups:" + record.id, JSON.stringify(record));
+      }
+      delete state.reservations[id];
+      localStorage.removeItem("res:" + id);
+      renderAll();
+      showToast(res ? `픽업 완료! ${won(res.sale)} 매출이 재단 현황에 반영됐어요.` : "픽업 완료 처리됐어요!");
+      return;
+    }
+    const nsBtn = e.target.closest("[data-noshow]");
+    if (nsBtn) {
+      const id = nsBtn.dataset.noshow;
+      const item = getAllItems().find(i => i.id === id);
+      if (item) {
+        const restored = item.stock + 1;
+        state.stockOverrides[id] = restored;
+        localStorage.setItem("stock:" + id, String(restored));
+      }
+      delete state.reservations[id];
+      localStorage.removeItem("res:" + id);
+      state.noshowCount += 1;
+      localStorage.setItem("noshow:count", String(state.noshowCount));
+      renderAll();
+      showToast(`노쇼 처리 완료! 재고 복구 & 경고 ${state.noshowCount}회 기록`);
+    }
+  });
+
+  document.getElementById("merchantDoneBox").addEventListener("click", e => {
+    const btn = e.target.closest("[data-done-scope]");
+    if (!btn) return;
+    merchantDoneScope = btn.dataset.doneScope === "all" ? "all" : "mine";
+    renderReservationsAndImpact();
+  });
+
+  setInterval(() => {
+    if (Object.keys(state.reservations).length > 0) {
+      renderReservationsAndImpact();
+    }
+  }, 1000);
+
+  // Photo upload preview with canvas compression for localStorage
+  let uploadedPhoto = "";
+  function handlePhotoInput(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const imgObj = new Image();
+      imgObj.onload = () => {
+        const maxW = 480;
+        const scale = Math.min(1, maxW / imgObj.width);
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(imgObj.width * scale);
+        canvas.height = Math.round(imgObj.height * scale);
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(imgObj, 0, 0, canvas.width, canvas.height);
+        uploadedPhoto = canvas.toDataURL("image/jpeg", 0.72);
+        const prev = document.getElementById("mPhotoPreview");
+        prev.src = uploadedPhoto;
+        prev.style.display = "block";
+        showToast("사진이 첨부됐어요!");
+      };
+      imgObj.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+  document.getElementById("mPhoto").addEventListener("change", handlePhotoInput);
+  document.getElementById("mPhotoCam").addEventListener("change", handlePhotoInput);
+
+  // Senior-friendly Merchant Controls
+  const PRESETS = [
+    { title: "오늘 만든 모둠 반찬 3종", cat: "반찬·김치", orig: 12000, sale: 6000 },
+    { title: "당일 빚은 모둠 떡 1팩", cat: "떡·빵", orig: 10000, sale: 5000 },
+    { title: "손질 생선 2마리 특가", cat: "정육·수산", orig: 14000, sale: 7000 },
+    { title: "싱싱 과일·채소 한 바구니", cat: "과일·채소", orig: 9000, sale: 4500 }
+  ];
+
+  function updateAutoDisc() {
+    const orig = Number(document.getElementById("mOrig").value) || 0;
+    const sale = Number(document.getElementById("mSale").value) || 0;
+    const badge = document.getElementById("autoDiscBadge");
+    if (orig > 0 && sale > 0 && sale < orig) {
+      const pct = Math.round((1 - sale / orig) * 100);
+      const diff = (orig - sale).toLocaleString("ko-KR");
+      badge.textContent = `자동 적용 할인율: ${pct}% (${diff}원 할인)`;
+    } else if (orig > 0 && sale >= orig) {
+      badge.textContent = "지금 판매 금액을 원래 금액보다 낮게 입력해 주세요";
+    } else {
+      badge.textContent = "금액을 입력하면 할인율이 자동 계산됩니다";
+    }
+  }
+
+  document.getElementById("presetGrid").addEventListener("click", e => {
+    const btn = e.target.closest("[data-p]");
+    if (!btn) return;
+    document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const p = PRESETS[Number(btn.dataset.p)];
+    document.getElementById("mTitle").value = p.title;
+    document.getElementById("mCat").value = p.cat;
+    document.getElementById("mOrig").value = p.orig;
+    document.getElementById("mSale").value = p.sale;
+    updateAutoDisc();
+  });
+
+  document.getElementById("mOrig").addEventListener("input", updateAutoDisc);
+  document.getElementById("mSale").addEventListener("input", updateAutoDisc);
+
+  document.getElementById("timeQuick").addEventListener("click", e => {
+    const btn = e.target.closest("[data-time]");
+    if (!btn) return;
+    document.querySelectorAll("#timeQuick .q-chip").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("mTime").value = btn.dataset.time;
+  });
+
+  function updateStockUI(v) {
+    const clamped = Math.max(1, Math.min(30, v));
+    document.getElementById("mStock").value = clamped;
+    document.getElementById("stockDisp").textContent = `${clamped}개`;
+  }
+  document.getElementById("stockMinus").addEventListener("click", () => {
+    updateStockUI(Number(document.getElementById("mStock").value) - 1);
+  });
+  document.getElementById("stockPlus").addEventListener("click", () => {
+    updateStockUI(Number(document.getElementById("mStock").value) + 1);
+  });
+
+  // Saved merchant market & store profile
+  const mMarketEl = document.getElementById("mMarket");
+  const mCustomMarketEl = document.getElementById("mCustomMarket");
+  const mStoreEl = document.getElementById("mStore");
+
+  const savedMkt = localStorage.getItem("merchant:market");
+  const savedCustomMkt = localStorage.getItem("merchant:customMarket");
+  const savedStore = localStorage.getItem("merchant:store");
+  if (savedMkt) mMarketEl.value = savedMkt;
+  if (savedCustomMkt) mCustomMarketEl.value = savedCustomMkt;
+  if (savedStore !== null) mStoreEl.value = savedStore;
+  if (mMarketEl.value === "__custom__") mCustomMarketEl.classList.remove("hidden");
+
+  mMarketEl.addEventListener("change", () => {
+    localStorage.setItem("merchant:market", mMarketEl.value);
+    mCustomMarketEl.classList.toggle("hidden", mMarketEl.value !== "__custom__");
+  });
+  mCustomMarketEl.addEventListener("input", () => {
+    localStorage.setItem("merchant:customMarket", mCustomMarketEl.value);
+  });
+  mStoreEl.addEventListener("input", () => {
+    localStorage.setItem("merchant:store", mStoreEl.value);
+    renderReservationsAndImpact();
+  });
+
+  // Merchant publish
+  document.getElementById("publishBtn").addEventListener("click", () => {
+    let market = mMarketEl.value;
+    if (market === "__custom__") {
+      market = mCustomMarketEl.value.trim();
+      if (!market) {
+        showToast("직접 입력할 시장 이름을 적어 주세요!");
+        return;
+      }
+    }
+    const cat = document.getElementById("mCat").value;
+    const store = mStoreEl.value.trim() || "우리 동네 점포";
+    const title = document.getElementById("mTitle").value.trim();
+    const orig = Number(document.getElementById("mOrig").value) || 10000;
+    const sale = Number(document.getElementById("mSale").value) || 5000;
+    const stock = Math.max(1, Number(document.getElementById("mStock").value) || 1);
+    const pickup = document.getElementById("mTime").value.trim() || "오늘 20:30";
+
+    if (!title) {
+      showToast("위에서 품목 버튼을 누르거나 상품명을 입력해 주세요!");
+      return;
+    }
+    const id = "c-" + Date.now();
+    const distMap = { "파장시장": 150, "조원시장": 1050, "정자시장": 1350 };
+    const newItem = {
+      id,
+      market,
+      distM: distMap[market] || 200,
+      cat,
+      store,
+      title,
+      orig,
+      sale,
+      stock,
+      pickup,
+      kg: 1.0,
+      photo: uploadedPhoto || "",
+      createdAt: Date.now()
+    };
+    localStorage.setItem("custom:" + id, JSON.stringify(newItem));
+    state.customItems.unshift(newItem);
+
+    document.getElementById("mTitle").value = "";
+    document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+    uploadedPhoto = "";
+    document.getElementById("mPhotoPreview").style.display = "none";
+    document.getElementById("mPhoto").value = "";
+
+    state.marketFilter = "전체";
+    state.catFilter = "전체";
+    renderAll();
+    if (currentRole === "merchant") {
+      window.scrollTo(0, 0);
+      showToast("마감 상품을 올렸어요! 손님 화면에 바로 보여요.");
+    } else {
+      switchTab("resident");
+      showToast("내 주변 피드에 바로 등록됐어요!");
+    }
+  });
+
+  // Geolocation on user tap
+  document.getElementById("locBtn").addEventListener("click", () => {
+    const btn = document.getElementById("locBtn");
+    if (!navigator.geolocation) {
+      showToast("현재 위치 확인이 어려워 파장시장 기준으로 보여드려요.");
+      return;
+    }
+    btn.textContent = "📡 위치 확인 중…";
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        btn.textContent = "📍 내 주변 찾기";
+        handleGeoPosition(pos);
+      },
+      () => {
+        btn.textContent = "📍 내 주변 찾기";
+        showToast("위치 권한이 꺼져 있어 파장시장 기준으로 보여드려요.");
+      },
+      { timeout: 6000 }
+    );
+  });
+
+  // ── 📍 근처 시장 자동 알림 컨트롤 ─────────────────────────────────────────
+  document.getElementById("geoAlertToggle").addEventListener("click", () => {
+    geoAlertOn = !geoAlertOn;
+    saveGeoAlertPref();
+    syncGeoAlertUI();
+    if (geoAlertOn) {
+      showToast("📍 근처 시장 자동 알림을 켰어요. (500m 이내)");
+      tryGeoAlertLocate();
+    } else {
+      hideGeoPush();
+      showToast("근처 시장 자동 알림을 껐어요.");
+    }
+  });
+
+  document.getElementById("geoDemoBtn").addEventListener("click", () => {
+    if (!geoAlertOn) {
+      geoAlertOn = true;
+      saveGeoAlertPref();
+      syncGeoAlertUI();
+    }
+    const selected = state.marketFilter !== "전체" ? state.marketFilter : "";
+    const item = pickNearestAlertItem(selected) || pickNearestAlertItem("");
+    if (!item) {
+      showToast("지금 알림으로 보낼 수 있는 마감 상품이 없어요.");
+      return;
+    }
+    // 시장 앞(약 350m)을 지나가는 상황을 가정한 데모 알림
+    showGeoPush(item, 350);
+  });
+
+  document.getElementById("geoLocateBtn").addEventListener("click", () => {
+    if (!geoAlertOn) {
+      geoAlertOn = true;
+      saveGeoAlertPref();
+      syncGeoAlertUI();
+    }
+    const btn = document.getElementById("geoLocateBtn");
+    if (!navigator.geolocation) {
+      showToast("이 기기에서는 위치 확인이 어려워요. 🚶 시장 앞 지나가기 테스트로 알림을 미리 볼 수 있어요.");
+      return;
+    }
+    const prevTxt = btn.textContent;
+    btn.textContent = "📡 위치 확인 중…";
+    navigator.geolocation.getCurrentPosition(
+      pos => { btn.textContent = prevTxt; handleGeoPosition(pos); },
+      () => {
+        btn.textContent = prevTxt;
+        showToast("위치 권한이 꺼져 있어요. 🚶 시장 앞 지나가기 테스트로 알림을 미리 볼 수 있어요.");
+      },
+      { timeout: 6000 }
+    );
+  });
+
+  document.getElementById("geoPushDismissBtn").addEventListener("click", hideGeoPush);
+
+  document.getElementById("geoPushReserveBtn").addEventListener("click", () => {
+    const id = lastGeoPushItemId;
+    hideGeoPush();
+    if (!id) return;
+    if (currentRole !== "customer") applyRole("customer");
+    const item = getAllItems().find(i => i.id === id);
+    if (!item) return;
+    if ((state.marketFilter !== "전체" && state.marketFilter !== item.market) ||
+        (state.catFilter !== "전체" && state.catFilter !== item.cat)) {
+      state.marketFilter = "전체";
+      state.catFilter = "전체";
+      renderAll();
+    }
+    const out = reserveItem(id);
+    highlightFeedItem(id);
+    if (out.ok) {
+      showToast(`픽업 예약 완료! 30분 내 방문해 주세요 · 💳 현장 결제 (#${out.res.code})`);
+    } else if (out.reason === "noshow") {
+      showToast("노쇼 2회 누적으로 예약이 제한된 상태예요.");
+    } else {
+      showToast("이미 예약됐거나 품절된 상품이에요. 🎟️ 내 픽업 예약에서 확인해 주세요.");
+    }
+  });
+
+  function highlightFeedItem(id) {
+    const target = document.querySelector(`#feedGrid .card[data-item-id="${id}"]`);
+    if (!target) return;
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    target.classList.add("flash");
+    setTimeout(() => target.classList.remove("flash"), 2200);
+  }
+
+  // ── 역할 분리: 손님 / 사장님 / 재단 ─────────────────────────────────────
+  // 첫 실행에는 onboarding 에서 역할을 고르고, 그 뒤로는 상단 🔄 역할 전환 필로 바꾼다.
+  const ROLE_KEY = "app:role";
+  const ROLE_TAB = { customer: "resident", merchant: "merchant", foundation: "foundation" };
+  const ROLE_NAME = { customer: "손님", merchant: "사장님", foundation: "재단" };
+  const ROLE_SUB = {
+    customer: "내 주변 전통시장 · 수원 파장시장 기준",
+    merchant: "내 가게 2터치 등록 · 수수료 0원",
+    foundation: "상권활성화재단 성과 대시보드 (시연용)"
+  };
+  let currentRole = "customer";
+  let geoApplied = false;
+
+  function isRole(r) {
+    return Object.prototype.hasOwnProperty.call(ROLE_TAB, r);
+  }
+
+  function readRole() {
+    const r = localStorage.getItem(ROLE_KEY);
+    return isRole(r) ? r : "";
+  }
+
+  function closeRoleSheet() {
+    const sheet = document.getElementById("roleSheet");
+    if (sheet) sheet.classList.add("hidden");
+  }
+
+  // 역할 하나만 보여준다: 손님=피드/예약, 사장님=매출·등록·픽업, 재단=대시보드
+  function applyRole(role, opts) {
+    const o = opts || {};
+    if (!isRole(role)) role = "customer";
+    currentRole = role;
+    if (o.persist !== false) localStorage.setItem(ROLE_KEY, role);
+
+    document.querySelectorAll("section[id^='tab-']").forEach(s => s.classList.add("hidden"));
+    const sec = document.getElementById("tab-" + ROLE_TAB[role]);
+    if (sec) sec.classList.remove("hidden");
+
+    const pill = document.getElementById("rolePill");
+    if (pill) pill.textContent = "🔄 " + ROLE_NAME[role] + " · 전환";
+    const locBtn = document.getElementById("locBtn");
+    if (locBtn) locBtn.classList.toggle("hidden", role !== "customer");
+    if (role !== "customer") hideGeoPush();
+    if (!geoApplied) document.getElementById("locSubtitle").textContent = ROLE_SUB[role];
+
+    document.getElementById("onboarding").classList.add("hidden");
+    document.body.classList.remove("ob-open");
+    closeRoleSheet();
+    renderAll();
+    if (o.scrollTop !== false) window.scrollTo(0, 0);
+  }
+
+  function switchTab(name) {
+    if (name === "merchant") applyRole("merchant");
+    else if (name === "foundation") applyRole("foundation");
+    else applyRole("customer");
+  }
+
+  function syncObCustom() {
+    const sel = document.getElementById("obMarket");
+    const custom = document.getElementById("obCustomMarket");
+    const isCustom = sel.value === "__custom__";
+    custom.classList.toggle("hidden", !isCustom);
+    if (isCustom && !custom.value) {
+      custom.value = localStorage.getItem("merchant:customMarket") || "";
+    }
+  }
+
+  function showOnboarding() {
+    hideGeoPush();
+    document.getElementById("obChoice").classList.remove("hidden");
+    document.getElementById("obStoreForm").classList.add("hidden");
+    const sel = document.getElementById("obMarket");
+    const savedMkt = localStorage.getItem("merchant:market");
+    sel.value = (savedMkt && sel.querySelector('option[value="' + savedMkt + '"]')) ? savedMkt : "파장시장";
+    document.getElementById("obCustomMarket").value = localStorage.getItem("merchant:customMarket") || "";
+    document.getElementById("obStore").value = localStorage.getItem("merchant:store") || "";
+    syncObCustom();
+    document.body.classList.add("ob-open");
+    document.getElementById("onboarding").classList.remove("hidden");
+    window.scrollTo(0, 0);
+  }
+
+  function openRoleSheet() {
+    document.getElementById("toast").classList.remove("show");
+    document.getElementById("roleSheetNow").textContent = ROLE_NAME[currentRole];
+    document.querySelectorAll("#roleSheet [data-role]").forEach(b => {
+      b.classList.toggle("active", b.dataset.role === currentRole);
+    });
+    document.getElementById("roleSheet").classList.remove("hidden");
+  }
+
+  // 사장님 화면의 "0. 내 시장 · 상호명" 칸을 온보딩 입력과 같은 값으로 맞춘다
+  function syncMerchantProfileInputs(market, customMarket, store) {
+    const mMarket = document.getElementById("mMarket");
+    const mCustom = document.getElementById("mCustomMarket");
+    const mStore = document.getElementById("mStore");
+    if (mMarket) mMarket.value = market;
+    if (mCustom) {
+      mCustom.value = customMarket;
+      mCustom.classList.toggle("hidden", market !== "__custom__");
+    }
+    if (mStore) mStore.value = store;
+  }
+
+  document.getElementById("rolePill").addEventListener("click", openRoleSheet);
+
+  document.getElementById("roleSheet").addEventListener("click", e => {
+    if (e.target.id === "roleSheet" || e.target.id === "roleSheetClose") {
+      closeRoleSheet();
+      return;
+    }
+    const btn = e.target.closest("[data-role]");
+    if (!btn) return;
+    const r = btn.dataset.role;
+    if (r === "reset") {
+      localStorage.removeItem(ROLE_KEY);
+      closeRoleSheet();
+      showOnboarding();
+      return;
+    }
+    applyRole(r);
+    showToast("🔄 " + ROLE_NAME[r] + " 화면으로 전환했어요.");
+  });
+
+  document.getElementById("obChoice").addEventListener("click", e => {
+    const btn = e.target.closest("[data-ob]");
+    if (!btn) return;
+    if (btn.dataset.ob === "customer") {
+      applyRole("customer");
+      showToast("🛒 손님 화면으로 시작해요 · 가입 없이 예약할 수 있어요.");
+      return;
+    }
+    document.getElementById("obChoice").classList.add("hidden");
+    document.getElementById("obStoreForm").classList.remove("hidden");
+  });
+
+  document.getElementById("obMarket").addEventListener("change", syncObCustom);
+
+  document.getElementById("obBack").addEventListener("click", () => {
+    document.getElementById("obStoreForm").classList.add("hidden");
+    document.getElementById("obChoice").classList.remove("hidden");
+  });
+
+  document.getElementById("obStartMerchant").addEventListener("click", () => {
+    const sel = document.getElementById("obMarket");
+    const custom = document.getElementById("obCustomMarket");
+    const storeEl = document.getElementById("obStore");
+    const store = storeEl.value.trim();
+    let market = sel.value;
+    if (market === "__custom__") {
+      market = custom.value.trim();
+      if (!market) {
+        showToast("내 시장 이름을 먼저 적어 주세요!");
+        return;
+      }
+    }
+    if (!store) {
+      showToast("가게 상호명을 적어 주세요!");
+      return;
+    }
+    localStorage.setItem("merchant:market", sel.value);
+    localStorage.setItem("merchant:customMarket", sel.value === "__custom__" ? market : "");
+    localStorage.setItem("merchant:store", store);
+    syncMerchantProfileInputs(sel.value, sel.value === "__custom__" ? market : "", store);
+    applyRole("merchant");
+    showToast("🏪 " + store + " 사장님 화면으로 시작해요!");
+  });
+
+  loadPersisted();
+  loadGeoAlertPref();
+  syncGeoAlertUI();
+  const initialRole = readRole();
+  if (initialRole) {
+    applyRole(initialRole, { persist: false, scrollTop: false });
+  } else {
+    renderAll();
+    showOnboarding();
+  }
+
+})();
+</script>
+</body>
+</html>
